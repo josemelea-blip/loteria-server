@@ -35,10 +35,13 @@ async function fetchFromSELAE(gameCode) {
   const { fechaIni, fechaFin } = getDateRange();
   const url = `${SELAE_BASE}?game_id=${gameCode}&fechaInicioInclusiva=${fechaIni}&fechaFinInclusiva=${fechaFin}&howMany=5&ascending=false`;
   
-  const response = await fetch(url, {
+ const response = await fetch(url, {
     headers: {
-      'User-Agent': 'Mozilla/5.0',
-      'Accept': 'application/json',
+      'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36',
+      'Accept': 'application/json, text/plain, */*',
+      'Accept-Language': 'es-ES,es;q=0.9',
+      'Referer': 'https://www.loteriasyapuestas.es/',
+      'Origin': 'https://www.loteriasyapuestas.es',
     }
   });
   
